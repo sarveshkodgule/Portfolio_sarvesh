@@ -65,7 +65,7 @@
 
       // Dynamically load script.js for UI interactions after sections load
       const script = document.createElement('script');
-      script.src = 'script.js';
+      script.src = 'script.js?v=' + Date.now();
       document.body.appendChild(script);
     });
   </script>

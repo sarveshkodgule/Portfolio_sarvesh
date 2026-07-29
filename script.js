@@ -98,7 +98,7 @@ const revealObserver = new IntersectionObserver((entries, observer) => {
     }
   });
 }, {
-  threshold: 0.15,
+  threshold: 0.02,
   rootMargin: '0px 0px -50px 0px'
 });
 
