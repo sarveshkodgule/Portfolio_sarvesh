@@ -5,7 +5,7 @@
     <div class="contact-info">
       <div class="contact-header">
         <h3>Get in Touch</h3>
-        <p>If you're looking for a developer to build scalable applications, tune cloud infrastructures, or collaborate on AI systems, feel free to reach out.</p>
+        <p>If you're looking for a developer to build scalable applications,collaborate on AI systems, feel free to reach out.</p>
       </div>
       <div class="contact-details-list">
         <div class="contact-detail-item">
@@ -36,7 +36,11 @@
         </a>
       </div>
     </div>
-    <form class="contact-form glass-card" id="contact-form" novalidate>
+    <form class="contact-form glass-card" id="contact-form" action="https://api.web3forms.com/submit" method="POST" novalidate>
+      <!-- Web3Forms Configuration -->
+      <input type="hidden" name="access_key" value="c621fff2-6f60-4f86-af94-022ae713f03a">
+      <input type="hidden" name="subject" value="New Message from Portfolio">
+      <input type="checkbox" name="botcheck" class="hidden" style="display: none;">
       <div class="form-group">
         <label for="name" class="form-label">Name</label>
         <input type="text" id="name" class="form-input" placeholder="Your name" required autocomplete="name">

@@ -167,13 +167,33 @@ if (contactForm) {
     submitBtn.innerHTML = 'Sending Message...';
     submitBtn.disabled = true;
 
-    // Simulate Server Request (1.8 seconds)
-    setTimeout(() => {
+    // Build form data payload
+    const formData = new FormData(contactForm);
+    formData.append('name', nameVal);
+    formData.append('email', emailVal);
+    formData.append('message', messageVal);
+
+    // Send HTTP POST request to Web3Forms submission API
+    fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      body: formData
+    })
+    .then(async (response) => {
+      let json = await response.json();
+      if (response.status === 200) {
+        showStatus(`Thank you, ${nameVal}! Your message has been sent successfully.`, 'success');
+        contactForm.reset();
+      } else {
+        showStatus(json.message || 'Something went wrong. Please try again.', 'error');
+      }
+    })
+    .catch(() => {
+      showStatus('Network error. Please check your connection and try again.', 'error');
+    })
+    .finally(() => {
       submitBtn.innerHTML = originalText;
       submitBtn.disabled = false;
-      showStatus(`Thank you, ${nameVal}! Your message has been sent successfully.`, 'success');
-      contactForm.reset();
-    }, 1800);
+    });
   });
 }
 
