@@ -105,39 +105,7 @@ const revealObserver = new IntersectionObserver((entries, observer) => {
 revealElements.forEach(el => revealObserver.observe(el));
 
 
-/* ==========================================
-   PROJECTS PORTFOLIO FILTER
-   ========================================== */
-const filterBtns = document.querySelectorAll('.filter-btn');
-const projectCards = document.querySelectorAll('.project-card');
-
-filterBtns.forEach(btn => {
-  btn.addEventListener('click', () => {
-    // Set active button style
-    filterBtns.forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-
-    const filterVal = btn.getAttribute('data-filter');
-
-    projectCards.forEach(card => {
-      const category = card.getAttribute('data-category');
-      
-      if (filterVal === 'all' || category === filterVal) {
-        card.style.display = 'flex';
-        setTimeout(() => {
-          card.style.opacity = '1';
-          card.style.transform = 'scale(1)';
-        }, 50);
-      } else {
-        card.style.opacity = '0';
-        card.style.transform = 'scale(0.8)';
-        setTimeout(() => {
-          card.style.display = 'none';
-        }, 300);
-      }
-    });
-  });
-});
+// Filter buttons removed from HTML, no filter event binding required.
 
 
 /* ==========================================
