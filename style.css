@@ -881,6 +881,7 @@ header.scrolled .navbar {
   display: flex;
   flex-wrap: wrap;
   gap: 0.4rem;
+  margin-top: auto;
 }
 
 .project-tag {
@@ -902,6 +903,10 @@ header.scrolled .navbar {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 0.6rem;
+}
+
+.project-buttons-row.single-btn {
+  grid-template-columns: 1fr;
 }
 
 .btn-project-outline, .btn-project-filled {

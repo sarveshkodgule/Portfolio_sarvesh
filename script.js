@@ -42,7 +42,7 @@ if (navToggleBtn && navLinks) {
    HERO TYPING ROTATION ANIMATION
    ========================================== */
 const typingSpan = document.getElementById('typing-text');
-const words = ['scalable web systems', 'performant backends', 'AI interfaces', 'cloud solutions'];
+const words = ['scalable web systems', 'AI & ML solutions', 'performant backends', 'intelligent interfaces'];
 let wordIndex = 0;
 let charIndex = 0;
 let isDeleting = false;
